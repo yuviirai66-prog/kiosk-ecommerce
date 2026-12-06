@@ -38,7 +38,7 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 connectDB()
-  .then(() => app.listen(PORT, () => console.log(`Kiosk API running on http://localhost:${PORT}/api`)))
+  .then(() => app.listen(PORT, () => console.log(`Kiosk API running on port ${PORT}`)))
   .catch((err) => {
     console.error('Could not connect to MongoDB:', err.message);
     process.exit(1);
