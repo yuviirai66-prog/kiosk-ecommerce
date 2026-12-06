@@ -17,7 +17,7 @@ const app = express();
 
 app.use(helmet());
 // CLIENT_URL can hold several comma-separated origins (local + deployed frontend)
-const origins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((s) => s.trim().replace(/\/$/, ''));
+const origins = (process.env.CLIENT_URL || 'https://kiosk-ecommerce.onrender.com').split(',').map((s) => s.trim().replace(/\/$/, ''));
 app.use(cors({ origin: origins }));
 app.use(express.json({ limit: '1mb' }));
 app.use(sanitize);
@@ -38,8 +38,11 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 connectDB()
-  .then(() => app.listen(PORT, () => console.log(`Kiosk API running on port ${PORT}`)))
+    .then(() => app.listen(PORT, () => {
+    const url = process.env.RENDER_EXTERNAL_URL || 'https://kiosk-ecommerce.onrender.com';
+    console.log(`Kiosk API running on ${url} (port ${PORT})`);
+  }))
   .catch((err) => {
     console.error('Could not connect to MongoDB:', err.message);
     process.exit(1);
-  });
+});

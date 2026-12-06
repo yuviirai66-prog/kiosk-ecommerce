@@ -8,7 +8,7 @@ cp .env.example .env     # then fill in MONGO_URI and JWT_SECRET
 npm run seed             # demo data + demo logins (wipes the database!)
 npm run dev              # http://localhost:5000/api   (health check: /api/health)
 ```
-Then start the client (`cd ../client && npm run dev`) with `VITE_API_URL=http://localhost:5000/api`.
+Then start the client (`cd ../client && npm run dev`) with `VITE_API_URL=https://kiosk-ecommerce.onrender.com/api`.
 
 ## Demo credentials (created by `npm run seed`)
 | Role | Email | Password |

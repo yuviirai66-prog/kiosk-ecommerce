@@ -4,7 +4,7 @@ The backend in `server/` implements this specification (one deliberate differenc
 This file is the API contract: it tells you exactly what the finished frontend expects,
 so that when your Express server matches it, everything works with no frontend changes.
 
-Base URL: `http://localhost:5000/api` (the frontend reads `VITE_API_URL`).
+Base URL: `https://kiosk-ecommerce.onrender.com/api` (the frontend reads `VITE_API_URL`).
 All bodies and responses are JSON. Private routes expect `Authorization: Bearer <jwt>`.
 
 ---
